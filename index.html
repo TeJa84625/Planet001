@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Planet001 by Teja Gavara — Open-Source Smart Astronomical LED Ring Clock</title>
+
+<!-- Primary SEO & Creator Metadata -->
+<meta name="description" content="Planet001 by Teja Gavara (tejagavara.vercel.app) is an open-source smart astronomical, weather, Pomodoro, and ambient LED ring clock for ESP32 and WS2812B, with 3D enclosure models by DazedDice.">
+<meta name="keywords" content="Planet001, Teja Gavara, tejagavara.vercel.app, ESP32 LED ring clock, WS2812B clock, astronomical clock, lunar phase clock, open source hardware, DazedDice">
+<meta name="author" content="Teja Gavara">
+<meta name="creator" content="Teja Gavara">
+<meta name="publisher" content="Teja Gavara — Planet001 Open-Source Project">
+<meta name="theme-color" content="#000000">
+<link rel="author" href="https://tejagavara.vercel.app">
+
+<!-- Open Graph / Link Share Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Planet001 by Teja Gavara">
+<meta property="og:title" content="Planet001 — Open-Source Smart Astronomical LED Ring Clock by Teja Gavara">
+<meta property="og:description" content="Created and developed by Teja Gavara (tejagavara.vercel.app). Real-time sun & moon phases, weather, Pomodoro timer, ring calibration, and Cloud OTA on ESP32 + WS2812B.">
+<meta property="og:url" content="https://planet001.vercel.app/">
+
+<!-- Twitter / Social Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Planet001 — Smart Astronomical LED Ring Clock by Teja Gavara">
+<meta name="twitter:description" content="Developed by Teja Gavara (tejagavara.vercel.app). Open-source ESP32 & WS2812B celestial LED ring clock with 3D enclosure designs by DazedDice.">
+
+<!-- Adaptive Dark / Light Browser Tab SVG Icon -->
+<link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 511.999 511.999'%3E%3Cpath fill='%23ffffff' d='M503.051 63.626c-9.49-9.491-24.16-11.366-43.598-5.579a125 125 0 0 0-8.387 2.843c9.091-24.197 8.071-41.178-2.786-52.036-19.1-19.101-54.609-2.165-66.278 3.402-23.443 11.182-52.927 30.26-85.513 55.297a203 203 0 0 0-33.978-2.87c-111.499 0-202.208 90.711-202.208 202.208a202.6 202.6 0 0 0 3.056 35.097c-23.578 31.196-41.477 59.366-51.921 81.758-5.279 11.318-21.344 45.762-2.577 64.53 5.949 5.949 13.735 8.948 23.538 8.948 8.089 0 17.555-2.046 28.495-6.156a125 125 0 0 0-2.841 8.379c-5.788 19.44-3.912 34.109 5.579 43.599 5.949 5.95 13.735 8.949 23.538 8.949 20.082 0 48.633-12.582 87.22-38.16 7.308-4.844 14.836-10.078 22.539-15.658 20.575 7.073 42.636 10.923 65.581 10.923 111.499 0 202.208-90.711 202.208-202.208 0-22.536-3.709-44.223-10.544-64.483 7.101-9.625 13.676-18.989 19.664-28.022 38.067-57.431 47.349-92.625 29.213-110.761m-113.206-20.28c22.659-11.626 32.733-12.201 35.886-11.956.334 4.663-1.146 24.688-37.214 77.474a202.2 202.2 0 0 0-53.682-30.8c20.526-14.796 39.246-26.631 55.01-34.718M262.511 96.025c40.793 0 78.286 14.377 107.698 38.321-29.449 39.196-67.805 82.829-110.415 125.441-44.414 44.414-89.936 84.203-130.39 114.104-23.605-29.305-37.758-66.528-37.758-106.999 0-94.217 76.65-170.867 170.865-170.867M31.303 425.718c-.895-7.014 5.671-32.783 42.812-85.373a202.2 202.2 0 0 0 29.627 51.629c-49.312 32.93-68.112 34.08-72.439 33.744m54.788 54.773c-.568-5.056 2.527-21.357 22.282-54.167a543 543 0 0 0 16.907-11.066 203.3 203.3 0 0 0 38.411 27.992c-53.122 36.305-73.097 37.602-77.6 37.241m106.141-57.866a171.3 171.3 0 0 1-40.821-26.031c40.798-30.47 86.045-70.145 130.544-114.645 42.666-42.666 80.898-86.02 110.833-125.48a171.2 171.2 0 0 1 25.833 40.999c-28.521 36.991-64.449 77.481-104.059 117.09-41.486 41.488-83.942 78.94-122.33 108.067m70.279 15.13a171 171 0 0 1-34.229-3.447c34.727-27.641 71.839-60.981 108.445-97.589 34.764-34.764 66.582-69.984 93.371-103.184a171 171 0 0 1 3.279 33.355c-.001 94.215-76.651 170.865-170.866 170.865m180.257-273.353a653 653 0 0 1-3.292 4.751 203.3 203.3 0 0 0-27.809-38.646 622 622 0 0 0 7.4-10.894 548 548 0 0 0 7.258-11.244c32.815-19.756 49.125-22.85 54.17-22.284.358 4.541-.937 24.655-37.727 78.317'/%3E%3C/svg%3E">
+
+<!-- JSON-LD Structured Data Mapping Teja Gavara as Creator & Developer -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Planet001",
+  "alternateName": "Planet001 LED Ring Clock",
+  "description": "Open-source smart astronomical, weather, Pomodoro, and ambient LED ring clock for ESP32 and WS2812B, created and developed by Teja Gavara.",
+  "codeRepository": "https://github.com/TeJa84625/Planet001",
+  "programmingLanguage": ["C++", "HTML", "CSS", "JavaScript"],
+  "runtimePlatform": "ESP32 (WS2812B)",
+  "license": "https://github.com/TeJa84625/Planet001/blob/main/LICENSE",
+  "author": {
+    "@type": "Person",
+    "name": "Teja Gavara",
+    "url": "https://tejagavara.vercel.app",
+    "sameAs": [
+      "https://tejagavara.vercel.app",
+      "https://github.com/TeJa84625"
+    ]
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Teja Gavara",
+    "url": "https://tejagavara.vercel.app"
+  },
+  "contributor": {
+    "@type": "Person",
+    "name": "DazedDice",
+    "url": "http://makerworld.com/en/@DazedDice"
+  }
+}
+</script>
+
+<style>
+:root {
+    --bg: #000000;
+    --surface: rgba(10, 14, 24, 0.86);
+    --surface-elevated: rgba(17, 24, 41, 0.95);
+    --border: rgba(255, 255, 255, 0.13);
+    --border-accent: rgba(56, 189, 248, 0.45);
+    --text: #ffffff;
+    --text-soft: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --glow: rgba(56, 189, 248, 0.28);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.05), transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.65;
+    overflow-x: clip;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1px 1px at 44% 28%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 63% 15%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 78% 64%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 91% 34%, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 22% 91%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1px 1px at 86% 88%, rgba(255, 255, 255, 0.55), transparent);
+    opacity: 0.7;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-inline: clamp(14px, 4vw, 24px);
+}
+
+code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+code {
+    font-size: 0.86em;
+    color: #7dd3fc;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 2px 6px;
+    border-radius: 6px;
+    word-break: break-word;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* Header & Mobile Nav */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 0;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+}
+
+.logo-svg {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    overflow: hidden;
+}
+
+.logo-svg img {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-local-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7dd3fc !important;
+    font-weight: 600 !important;
+}
+
+.nav-local-link:hover {
+    background: rgba(56, 189, 248, 0.22);
+    color: #ffffff !important;
+}
+
+.nav-local-icon {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.menu-toggle {
+    display: none;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+    }
+}
+
+/* Landing Hero: Project Name, Tags, Clock Demo */
+.hero {
+    text-align: center;
+    padding: clamp(36px, 6vw, 56px) 0 clamp(40px, 6vw, 56px);
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+.hero-badge-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+.pill-cyan { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; background: rgba(56, 189, 248, 0.09); }
+.pill-green { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.09); }
+.pill-purple { border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; background: rgba(168, 85, 247, 0.09); }
+.pill-amber { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; background: rgba(245, 158, 11, 0.09); }
+
+/* Live Interactive LED Ring */
+.ring-stage {
+    margin: 0 auto;
+    max-width: 680px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(18px, 4vw, 28px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.ring-stage-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.mode-chip {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-chip:hover {
+    border-color: var(--border-accent);
+    color: var(--text);
+}
+
+.mode-chip.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+}
+
+.ring-canvas-wrap {
+    position: relative;
+    width: min(276px, 72vw);
+    height: min(276px, 72vw);
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+}
+
+#ledRingSvg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.22));
+}
+
+.ring-center-readout {
+    position: absolute;
+    inset: 21%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10, 15, 28, 0.96) 65%, rgba(0, 0, 0, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    pointer-events: none;
+}
+
+.ring-readout-primary {
+    font-size: clamp(1.05rem, 3.6vw, 1.45rem);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+}
+
+.ring-readout-secondary {
+    font-size: clamp(0.68rem, 2.2vw, 0.78rem);
+    color: #7dd3fc;
+    margin-top: 3px;
+    font-weight: 500;
+}
+
+.ring-readout-meta {
+    font-size: clamp(0.62rem, 1.9vw, 0.7rem);
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.ring-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+}
+
+/* Sections */
+section {
+    padding: clamp(44px, 7vw, 64px) 0;
+    border-top: 1px solid var(--border);
+}
+
+.sec-header {
+    margin-bottom: 24px;
+}
+
+.sec-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+h2.sec-title {
+    font-size: clamp(1.45rem, 3.5vw, 2.05rem);
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+p.sec-sub {
+    color: var(--text-soft);
+    max-width: 780px;
+    font-size: clamp(0.92rem, 1.8vw, 0.98rem);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 24px);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-accent);
+    background: var(--surface-elevated);
+}
+
+.card h3 {
+    font-size: 1.06rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.card p, .card li {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #000000;
+    box-shadow: 0 0 26px var(--glow);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--border-accent);
+    background: var(--surface-elevated);
+}
+
+.enclosure-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.enclosure-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.enclosure-list strong {
+    color: #ffffff;
+}
+
+/* Tables */
+.table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-soft);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+th {
+    background: rgba(15, 23, 42, 0.95);
+    color: var(--accent);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+
+td strong {
+    color: #ffffff;
+}
+
+/* Architecture & Repo Tree */
+.code-block {
+    background: #050811;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+/* Benchmarks */
+.bench-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.bench-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.bench-val {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.bench-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* Quick Start & Setup */
+.step-list {
+    list-style: none;
+    counter-reset: qstep;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.step-list > li {
+    counter-increment: qstep;
+    position: relative;
+    padding-left: 34px;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+}
+
+.step-list > li::before {
+    content: counter(qstep);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.sub-list {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-soft);
+    font-size: 0.88rem;
+}
+
+.sub-list li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.control-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.control-item {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+}
+
+.control-trigger {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.control-action {
+    color: var(--text-soft);
+    font-size: 0.86rem;
+}
+
+/* Two Separate Containers: Compact Inputs Container + Auto-Width Result Container */
+.calc-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.calc-inputs-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    flex: 0 1 auto;
+}
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    width: 160px;
+}
+
+.calc-field label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calc-field input,
+.calc-field select {
+    width: 100%;
+    height: 38px;
+    padding: 0 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #000000;
+    color: #ffffff;
+    font-size: 0.86rem;
+}
+
+.calc-result-container {
+    background: rgba(56, 189, 248, 0.11);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #ffffff;
+    width: auto;
+    max-width: 100%;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.calc-result-row {
+    white-space: nowrap;
+}
+
+.calc-error {
+    color: #fca5a5;
+}
+
+.calc-quote {
+    color: #fcd34d;
+    font-size: 0.8rem;
+    margin-top: 3px;
+}
+
+@media (max-width: 640px) {
+    .calc-inputs-container {
+        width: 100%;
+    }
+
+    .calc-field {
+        width: calc(33.333% - 8px);
+        min-width: 86px;
+    }
+
+    .calc-result-container {
+        width: 100%;
+    }
+
+    .calc-result-row {
+        white-space: normal;
+    }
+}
+
+/* Credits & Sponsor */
+.bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.bullet-list li {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    padding-left: 16px;
+    position: relative;
+}
+
+.bullet-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+/* Footer */
+footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    background: #000000;
+    padding: 36px 0 46px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.88rem;
+}
+
+footer .footer-links {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">
+            <span class="logo-svg" aria-hidden="true">
+                <img src="https://planet001.vercel.app/001.svg" alt="Planet001 icon">
+            </span>
+            <span>Planet001</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleNav(this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+            <a href="#what-is">Overview</a>
+            <a href="#modes">Modes</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#benchmarks">Benchmarks</a>
+            <a href="#quickstart">Quick Start</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#credits">Credits</a>
+            <a href="https://github.com/TeJa84625/Planet001" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="http://planet001.local" target="_blank" rel="noopener noreferrer" class="nav-local-link">
+                <img src="https://planet001.vercel.app/001.svg" alt="" class="nav-local-icon" aria-hidden="true">
+                <span>Open Planet001</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Landing: Project Name, Tags, Clock Demo -->
+    <section class="hero" style="border-top:none;">
+        <h1>Planet001</h1>
+
+        <div class="hero-badge-row">
+            <span class="pill pill-cyan">Firmware v2.2.0</span>
+            <span class="pill pill-green">ESP32 | WS2812B</span>
+            <span class="pill pill-purple">Flash 84% (1.11MB)</span>
+            <span class="pill pill-amber">License: MIT + Attribution</span>
+        </div>
+
+        <div class="ring-stage">
+            <div class="ring-stage-top" role="tablist" aria-label="Simulated Ring Modes">
+                <button class="mode-chip active" data-mode="clock" onclick="setRingMode('clock', this)">Analog Clock</button>
+                <button class="mode-chip" data-mode="planet" onclick="setRingMode('planet', this)">Live Planet (Sun &amp; Moon)</button>
+                <button class="mode-chip" data-mode="weather" onclick="setRingMode('weather', this)">Weather &amp; Temp</button>
+                <button class="mode-chip" data-mode="pomodoro" onclick="setRingMode('pomodoro', this)">Pomodoro</button>
+                <button class="mode-chip" data-mode="aurora" onclick="setRingMode('aurora', this)">Northern Aurora</button>
+            </div>
+
+            <div class="ring-canvas-wrap">
+                <svg id="ledRingSvg" viewBox="0 0 280 280" aria-label="Live simulated WS2812B LED ring"></svg>
+                <div class="ring-center-readout">
+                    <div class="ring-readout-primary" id="ringPrimary">12:00:00</div>
+                    <div class="ring-readout-secondary" id="ringSecondary">Analog Ring Clock</div>
+                    <div class="ring-readout-meta" id="ringMeta">GPIO 5 &bull; NVS Calibrated</div>
+                </div>
+            </div>
+
+            <div class="ring-status-bar" id="ringStatusBar">
+                <span>Hour &bull; Minute &bull; Second Hands</span>
+                <span>&bull;</span>
+                <span>12h / 3h / 6h / 9h Quadrant Markers</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-is">
+        <div class="sec-header">
+            <span class="sec-kicker">Project Overview</span>
+            <h2 class="sec-title">What is Planet001?</h2>
+            <p class="sec-sub">Open-Source Smart Astronomical, Weather &amp; Ambient LED Ring Clock</p>
+        </div>
+        <div class="card">
+            <p style="margin-bottom:14px;">A living celestial timepiece that brings real-time sunrises, sunsets, lunar phases, local weather, Pomodoro focus timers, and ambient lighting to any 3D-printed WS2812B LED ring.</p>
+            <div class="cta-group" style="margin-bottom:16px;">
+                <a class="btn btn-primary" href="#calculator">Live Calculator &amp; Docs</a>
+                <a class="btn btn-secondary" href="#quickstart">Hardware &amp; Wiring</a>
+                <a class="btn btn-secondary" href="#quickstart">Firmware Releases</a>
+                <a class="btn btn-secondary" href="#sponsor">Sponsor Project</a>
+            </div>
+            <p><strong>Planet001</strong>—created and developed by <strong>Teja Gavara</strong> (<a href="https://tejagavara.vercel.app" target="_blank" rel="noopener noreferrer">tejagavara.vercel.app</a>)—transforms an <strong>ESP32</strong> and an addressable <strong>WS2812B LED ring</strong> (12 to 300 LEDs) into a self-contained smart wall or desk clock. Unlike static LED clocks with hardcoded pixel counts, Planet001 features an <strong>interactive 3-step visual calibration wizard</strong> inside its built-in web dashboard—adapting automatically to any ring size, mounting orientation, or wiring direction, and storing your geometry permanently in Non-Volatile Storage (NVS) across Cloud OTA updates.</p>
+        </div>
+    </section>
+
+    <section id="modes">
+        <div class="sec-header">
+            <span class="sec-kicker">Visual Modes &amp; Design Showcase</span>
+            <h2 class="sec-title">Real-Time Telemetry, Timers &amp; Procedural Shaders</h2>
+            <p class="sec-sub">Switch modes locally via web UI or physical GPIO buttons, backed by live astronomical and weather telemetry.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:28px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Visual Behavior</th>
+                        <th>Data Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Analog Ring Clock</strong></td>
+                        <td>Smooth hour, minute, and second hands with customizable RGB colors and subtle quarter-hour markers (<code>12</code>, <code>3</code>, <code>6</code>, <code>9</code>).</td>
+                        <td>NTP (<code>pool.ntp.org</code>) + Local RTC fallback</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Live Planet (Sun &amp; Moon)</strong></td>
+                        <td>Animates <strong>sunrise</strong> (warm yellow-to-orange expansion), <strong>sunset</strong> (amber fade to night), and <strong>real-time lunar phase &amp; illumination</strong> (<code>Waxing/Waning Crescent</code>, <code>Quarter</code>, <code>Gibbous</code>, <code>Full Moon</code>) across the night sky arc.</td>
+                        <td>U.S. Naval Observatory (USNO) Astronomical API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Live Weather &amp; Temp Ring</strong></td>
+                        <td>Maps local temperature (<code>0&deg;C–45&deg;C</code>) onto a color-shifted thermal arc (cool cyan &rarr; warm amber/red) with animated blue rain droplets or white lightning flashes during precipitation.</td>
+                        <td>Open-Meteo Forecast API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pomodoro Focus Timer</strong></td>
+                        <td>Automated <strong>25-minute deep work</strong> countdown arc (Orange-Red) followed by a <strong>5-minute recovery</strong> arc (Spring Green).</td>
+                        <td>Internal monotonic timer</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rainbow &amp; Ambient</strong></td>
+                        <td>Adjustable-speed full-ring rainbow wave, <strong>12 BPM breathing mode</strong>, and solid custom colors (<code>Red</code>, <code>Green</code>, <code>Blue</code>, <code>White</code>, <code>FloralWhite</code>, or any hex picker value).</td>
+                        <td>FastLED HSV &amp; <code>beatsin8</code> engine</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fun Procedural Effects</strong></td>
+                        <td>6 non-blocking noise and particle shaders: <strong>Northern Aurora</strong>, <strong>Cozy Fireplace</strong>, <strong>Meteor Shower</strong>, <strong>Comet Chase</strong>, <strong>Color Loop</strong>, and <strong>Twinkling Stars</strong>.</td>
+                        <td>FastLED 8-bit Perlin noise (<code>inoise8</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Visual Countdown &amp; Alarms</strong></td>
+                        <td>Custom 1–180 minute countdown ring with completion strobe, plus up to <strong>10 persistent alarms</strong> with a gentle warm-amber wake-up pulse.</td>
+                        <td>ESP32 NVS Flash (<code>Preferences</code>)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 style="font-size:1.12rem;color:#ffffff;margin-bottom:10px;">Supported Enclosure &amp; Ring Designs</h3>
+        <p class="sec-sub" style="margin-bottom:16px;">Planet001's geometry engine (<code>numLeds</code>, <code>topLed</code>, <code>direction</code>) supports multiple physical builds out of the box:</p>
+        <ul class="enclosure-list">
+            <li><strong>1. Desktop Halo Clock (60–76 LEDs):</strong> Compact desk stand with a frosted PLA diffuser ring and rear USB-C/5V barrel entry.</li>
+            <li><strong>2. Wall-Mounted Planetary Ring (90–144 LEDs):</strong> Large-format architectural wall ring with 3D-printed segmented diffuser channels and concealed ESP32 housing.</li>
+            <li><strong>3. Custom Strip-in-Channel Builds (12–300 LEDs):</strong> Any circular or curved aluminum/3D-printed channel calibrated in 15 seconds via the browser wizard.</li>
+        </ul>
+    </section>
+
+    <section id="architecture">
+        <div class="sec-header">
+            <span class="sec-kicker">System Architecture &amp; Repository</span>
+            <h2 class="sec-title">Control Flow &amp; Clean Project Layout</h2>
+            <p class="sec-sub">Non-blocking FastLED rendering paired with flash-resident (<code>PROGMEM</code>) web UI and GitHub Cloud OTA.</p>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <h3 style="font-size:1rem;color:#ffffff;margin-bottom:10px;">System Architecture &amp; Control Flow</h3>
+                <pre class="code-block">┌──────────────────────────────────────────────────────────────────────┐
+│                         PLANET001 ESP32 CORE                         │
+├────────────────────┬─────────────────────────┬───────────────────────┤
+│   Network &amp; UI     │   Astronomy &amp; Weather   │    LED Render Loop    │
+│ • Captive Portal   │ • NTP Time Sync         │ • FastLED Non-Blocking│
+│ • mDNS (.local)    │ • USNO Sun/Moon API     │ • 3-Step Calibrator   │
+│ • PROGMEM Web App  │ • Open-Meteo Weather    │ • NVS Ring Geometry   │
+│ • GitHub Cloud OTA │ • 10 Persistent Alarms  │ • Physical Buttons    │
+└─────────┬──────────┴────────────┬────────────┴───────────┬───────────┘
+          │                       │                        │
+          ▼                       ▼                        ▼
+   http://planet001.local   HTTPS JSON APIs          GPIO 5 (WS2812B)</pre>
+            </div>
+
+            <div>
+                <h3 style="font-size:1rem;color:#ffffff;margin-bottom:10px;">Clean Repository Structure</h3>
+                <pre class="code-block">Planet001/
+├── Planet001/                      # Arduino IDE sketch folder
+│   ├── Planet001.ino               # Main entry, web routes &amp; scheduler
+│   ├── config.h                    # Hardware pins, version &amp; defaults
+│   ├── data.h                      # NVS persistent storage
+│   ├── wifi.h                      # STA/AP fallback, Captive Portal &amp; mDNS
+│   ├── api.h                       # NTP, USNO astronomy &amp; Open-Meteo
+│   ├── planet.h                    # Sunrise, sunset &amp; lunar phase math
+│   ├── modes.h                     # Clock, weather, Pomodoro &amp; shaders
+│   ├── alarm.h                     # Persistent alarms &amp; wake pulse
+│   ├── ota.h                       # GitHub manifest &amp; Cloud OTA updater
+│   └── control_page.h              # PROGMEM mobile-first Web UI
+├── releases/                       # Compiled .bin files &amp; OTA manifest
+├── hardware/WIRING_AND_BOM.md      # Schematic, BOM &amp; calibration guide
+├── index.html                      # Landing page &amp; ring calculator
+├── platformio.ini                  # PlatformIO config (src_dir = Planet001)
+└── LICENSE                         # MIT + Trademark &amp; Attribution Terms</pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="benchmarks">
+        <div class="sec-header">
+            <span class="sec-kicker">Memory &amp; Performance Benchmarks</span>
+            <h2 class="sec-title">ESP32 DevKit V1 Resource Footprint</h2>
+            <p class="sec-sub">Compiled for <strong>ESP32 DevKit V1</strong> (<code>Minimal SPIFFS: 1.9MB APP with OTA / 190KB SPIFFS</code>).</p>
+        </div>
+
+        <div class="bench-grid">
+            <div class="bench-stat">
+                <div class="bench-val">1,114,001 B</div>
+                <div class="bench-label">Program Storage (84% of 1,310,720 B OTA slot)</div>
+            </div>
+            <div class="bench-stat">
+                <div class="bench-val">51,456 B</div>
+                <div class="bench-label">Dynamic RAM Globals (15% of 327,680 B)</div>
+            </div>
+            <div class="bench-stat">
+                <div class="bench-val">276,224 B</div>
+                <div class="bench-label">Free Heap Headroom for TLS &amp; Cloud OTA</div>
+            </div>
+            <div class="bench-stat">
+                <div class="bench-val">PROGMEM</div>
+                <div class="bench-label">Web Dashboard Streamed via send_P()</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <p><strong>UI Optimization:</strong> The entire responsive web dashboard is stored in flash (<code>PROGMEM</code>) and streamed via <code>send_P()</code>, preserving heap memory for simultaneous HTTPS weather/astronomy fetches and Cloud OTA firmware downloads.</p>
+        </div>
+    </section>
+
+    <section id="quickstart">
+        <div class="sec-header">
+            <span class="sec-kicker">Quick Start, Setup &amp; Controls</span>
+            <h2 class="sec-title">Hardware Wiring, Flashing &amp; Button Controls</h2>
+            <p class="sec-sub">Wire up your ring, flash the firmware, calibrate in three visual steps, and operate modes via buttons or browser.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. Hardware Wiring &amp; 2. Flash Firmware</h3>
+                <p style="margin-bottom:14px;">Wire your <strong>WS2812B LED Ring</strong> to <strong>GPIO 5</strong> (through a <code>330 &Omega;</code> resistor) and a regulated <strong>5V power supply</strong> (with a <code>1000 &mu;F</code> capacitor across <code>5V</code> and <code>GND</code>).</p>
+                <ul class="bullet-list" style="margin-bottom:16px;">
+                    <li><strong>Pre-Compiled Binary:</strong> Flash <code>releases/Planet001-v2.2.0.bin</code> directly to <code>0x10000</code> using ESPHome Web / <code>esptool.py</code>.</li>
+                    <li><strong>Arduino IDE / PlatformIO:</strong> Open <code>Planet001/Planet001.ino</code> (or folder in PlatformIO), select <strong>Minimal SPIFFS (1.9MB APP with OTA / 190KB SPIFFS)</strong>, install <code>FastLED</code>, <code>ArduinoJson</code>, <code>NTPClient</code>, and <code>TimeLib</code> / <code>Time</code>, and upload.</li>
+                </ul>
+
+                <h3>3. First Boot &amp; 3-Step Calibration</h3>
+                <ol class="step-list">
+                    <li>Open <code>firmware/Planet001.ino</code> in Arduino IDE (or open the folder in PlatformIO) and flash to your ESP32.</li>
+                    <li>Connect your phone/PC to the Wi-Fi network <code>Planet001</code> (Password: <code>12345678</code>).</li>
+                    <li>
+                        Open <code>http://192.168.4.1</code> &rarr; tap <strong>&#9881;&#65039; Settings</strong> (or <strong>Start Ring Calibration Wizard</strong>):
+                        <ul class="sub-list">
+                            <li>Enter your Total LEDs (e.g., <code>72</code> or <code>90</code>), Top 12 O'Clock LED, and Direction.</li>
+                            <li>Switch to Hardware Calibration mode to verify <code>12h = White</code>, <code>3h = Red</code>, <code>6h = Green</code>, <code>9h = Blue</code>.</li>
+                            <li>Enter your home Wi-Fi credentials and Latitude/Longitude (plus UTC Offset).</li>
+                        </ul>
+                    </li>
+                    <li>Once connected, access your clock anytime at <code>http://planet001.local</code>.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Physical Button Controls</h3>
+                <p>Tactile hardware shortcuts built directly into the ESP32 firmware:</p>
+                <ul class="control-list">
+                    <li class="control-item">
+                        <span class="control-trigger">GPIO 4 (Tap)</span>
+                        <span class="control-action">Cycle sub-mode / effect / color.</span>
+                    </li>
+                    <li class="control-item">
+                        <span class="control-trigger">GPIO 4 (Hold 2s)</span>
+                        <span class="control-action">Switch to next main mode.</span>
+                    </li>
+                    <li class="control-item">
+                        <span class="control-trigger">GPIO 0 / BOOT (Tap during Alarm)</span>
+                        <span class="control-action">Dismiss active alarm.</span>
+                    </li>
+                    <li class="control-item">
+                        <span class="control-trigger">GPIO 0 / BOOT (Hold 3s)</span>
+                        <span class="control-action">Factory reset all NVS settings.</span>
+                    </li>
+                </ul>
+
+                <h3 style="margin-top:22px;">Bill of Materials (BOM)</h3>
+                <div class="table-wrap" style="margin-top:10px;">
+                    <table style="min-width:100%;">
+                        <thead>
+                            <tr><th>Part</th><th>Specification</th><th>Purpose</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>ESP32 DevKit V1</strong></td><td>ESP32-WROOM-32 (4MB)</td><td>Wi-Fi, NVS, APIs &amp; OTA</td></tr>
+                            <tr><td><strong>WS2812B Ring/Strip</strong></td><td>5V RGB (12–300 LEDs)</td><td>Circular LED display</td></tr>
+                            <tr><td><strong>330 &Omega; Resistor</strong></td><td>1/4W Through-hole/SMD</td><td>GPIO 5 data line protection</td></tr>
+                            <tr><td><strong>1000 &mu;F Capacitor</strong></td><td>6.3V–16V Electrolytic</td><td>5V power spike smoothing</td></tr>
+                            <tr><td><strong>5V Power Supply</strong></td><td>5V DC (2A &le;90, 4A+ &gt;90)</td><td>Powers ESP32 &amp; LED strip</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator">
+        <div class="sec-header">
+            <span class="sec-kicker">Interactive Ring Estimator</span>
+            <h2 class="sec-title">Power, Quadrant &amp; Live Ring Calculator</h2>
+            <p class="sec-sub">Compact input controls in one container and an auto-width result container beside it.</p>
+        </div>
+        <div class="calc-layout">
+            <div class="calc-inputs-container">
+                <div class="calc-field">
+                    <label for="calcLeds">Total LEDs</label>
+                    <input type="number" id="calcLeds" value="90" min="12" max="300" oninput="calcRing()">
+                </div>
+                <div class="calc-field">
+                    <label for="calcTop">Start (12h LED)</label>
+                    <input type="number" id="calcTop" value="0" min="0" max="299" oninput="calcRing()">
+                </div>
+                <div class="calc-field">
+                    <label for="calcDir">Direction</label>
+                    <select id="calcDir" onchange="calcRing()">
+                        <option value="1">ClockWise</option>
+                        <option value="-1">Counter ClockWise</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="calc-result-container" id="calcOut" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section id="credits">
+        <div class="sec-header">
+            <span class="sec-kicker">Credits &amp; Acknowledgments</span>
+            <h2 class="sec-title">Creator, 3D Design &amp; Open Data</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Project Credits</h3>
+                <ul class="bullet-list">
+                    <li><strong>Creator &amp; Developer:</strong> <a href="https://tejagavara.vercel.app" target="_blank" rel="noopener noreferrer">Teja Gavara (tejagavara.vercel.app)</a> &mdash; Creator and developer of Planet001, system architecture, ESP32 firmware, astronomical rendering engine, Cloud OTA pipeline, and Web UI.</li>
+                    <li><strong>3D Model Designer:</strong> <a href="http://makerworld.com/en/@DazedDice" target="_blank" rel="noopener noreferrer">DazedDice (makerworld.com/en/@DazedDice)</a> &mdash; 3D-printable enclosure and ring geometry designs.</li>
+                    <li><strong>Open Data &amp; Libraries:</strong> <code>FastLED</code>, <code>ArduinoJson</code>, <a href="https://aa.usno.navy.mil/" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory (USNO)</a>, and <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</li>
+                </ul>
+            </div>
+
+            <div class="card" id="sponsor">
+                <h3>Sponsor &amp; Support the Project</h3>
+                <p style="margin-bottom:10px;">Created and maintained by <strong>Teja Gavara</strong> (<a href="https://tejagavara.vercel.app" target="_blank" rel="noopener noreferrer">tejagavara.vercel.app</a>). Support ongoing open-source firmware and hardware work:</p>
+                <ul class="bullet-list">
+                    <li><strong>Star the Repository:</strong> Share Planet001 on GitHub with fellow makers.</li>
+                    <li><strong>Contribute:</strong> Submit shader modes, 3D-printable diffuser/enclosure models, or docs improvements.</li>
+                    <li><strong>Official Links:</strong> Developer portfolio at <a href="https://tejagavara.vercel.app" target="_blank" rel="noopener noreferrer">tejagavara.vercel.app</a> and 3D models at <a href="http://makerworld.com/en/@DazedDice" target="_blank" rel="noopener noreferrer">makerworld.com/en/@DazedDice</a>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <div><strong>Planet001</strong> by <strong>Teja Gavara</strong> &mdash; Licensed under the <strong>MIT License with Trademark and Attribution Terms</strong>. Derivative distributions must retain copyright notices and credit Planet001.</div>
+        <div class="footer-links">
+            <a href="https://tejagavara.vercel.app" target="_blank" rel="noopener noreferrer">Developer: Teja Gavara (tejagavara.vercel.app)</a>
+            <a href="http://makerworld.com/en/@DazedDice" target="_blank" rel="noopener noreferrer">3D Models: makerworld.com/en/@DazedDice</a>
+            <a href="https://github.com/TeJa84625/Planet001" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+let ringConfig = {
+    total: 90,
+    top: 0,
+    dir: -1,
+    mode: "clock"
+};
+
+function toggleNav(btn) {
+    const nav = document.getElementById("navLinks");
+    const expanded = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(expanded));
+}
+
+document.querySelectorAll("#navLinks a").forEach((link) => {
+    link.addEventListener("click", () => {
+        const nav = document.getElementById("navLinks");
+        const btn = document.querySelector(".menu-toggle");
+        nav.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+});
+
+function setRingMode(mode, btn) {
+    ringConfig.mode = mode;
+    document.querySelectorAll(".mode-chip").forEach((el) => el.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderRingFrame(performance.now());
+}
+
+function calcRing() {
+    const outEl = document.getElementById("calcOut");
+    const rawTotal = parseInt(document.getElementById("calcLeds").value, 10);
+    const rawTop   = parseInt(document.getElementById("calcTop").value, 10);
+    const rawDir   = parseInt(document.getElementById("calcDir").value, 10);
+
+    const comedyQuotes = [
+        "Even the LEDs are looking at each other confused right now.",
+        "That math has the structural integrity of a chocolate teapot.",
+        "Congratulations, you just invented non-Euclidean lighting.",
+        "My circuits are fine—your numbers are the ones having a midlife crisis.",
+        "Putting LED on a that-LED ring is like parking a bus in a shoebox.",
+        "If this ring worked, physics would need to file a formal complaint."
+    ];
+
+    const pickQuote = () => comedyQuotes[Math.floor(Math.random() * comedyQuotes.length)];
+
+    const showImpossible = (reason) => {
+        outEl.innerHTML =
+            `<div class="calc-result-row calc-error"><strong>Not possible:</strong> ${reason}</div>` +
+            `<div class="calc-result-row calc-quote"><em>"LOL :) ${pickQuote()}"</em></div>`;
+    };
+
+    // 1. Validate total LED count (must be a valid number within 12..300)
+    if (Number.isNaN(rawTotal)) {
+        return showImpossible("Total LED count must be a valid number.");
+    }
+    if (rawTotal < 12) {
+        return showImpossible(`Total LED count (${rawTotal}) is too small to form a proper 12-hour clock ring (minimum is 12).`);
+    }
+    if (rawTotal > 300) {
+        return showImpossible(`Total LED count (${rawTotal}) exceeds the maximum supported limit of 300 LEDs.`);
+    }
+
+    // 2. Validate 12h (top) LED index (allowed when <= rawTotal; not possible only when > rawTotal)
+    if (Number.isNaN(rawTop)) {
+        return showImpossible("12h LED index must be a valid number.");
+    }
+    if (rawTop < 0) {
+        return showImpossible(`12h LED index (${rawTop}) cannot be negative.`);
+    }
+    if (rawTop > rawTotal) {
+        return showImpossible(
+            `12h LED index (${rawTop}) is greater than total LEDs (${rawTotal}).`
+        );
+    }
+
+    // 3. Validate direction (must be 1 or -1)
+    if (Number.isNaN(rawDir) || (rawDir !== 1 && rawDir !== -1)) {
+        return showImpossible("Direction must be clockwise or counter-clockwise.");
+    }
+
+    const total = rawTotal;
+    const top = rawTop;
+    const dir = rawDir;
+    const wrap = (i) => ((i % total) + total) % total;
+
+    ringConfig.total = total;
+    ringConfig.top = top;
+    ringConfig.dir = dir;
+
+    const h3 = wrap(top + dir * Math.floor((3 * total) / 12));
+    const h6 = wrap(top + dir * Math.floor((6 * total) / 12));
+    const h9 = wrap(top + dir * Math.floor((9 * total) / 12));
+    const amps = ((total * 0.06) * 0.7).toFixed(1);
+    const stepDeg = (360 / total).toFixed(1);
+
+    outEl.innerHTML =
+        `<div class="calc-result-row"><strong>Quadrants:</strong> 12h: <b>${top}</b> &bull; 3h: <b>${h3}</b> &bull; 6h: <b>${h6}</b> &bull; 9h: <b>${h9}</b></div>` +
+        `<div class="calc-result-row"><strong>5V PSU:</strong> <b>&ge; ${amps}A</b> &bull; <strong>Step:</strong> <b>${stepDeg}&deg;/LED</b></div>`;
+
+    renderRingFrame(performance.now());
+}
+
+function renderRingFrame(nowMs) {
+    const svg = document.getElementById("ledRingSvg");
+    if (!svg) return;
+
+    const { total, top, dir, mode } = ringConfig;
+    const displayLeds = Math.min(90, Math.max(24, total));
+    const cx = 140;
+    const cy = 140;
+    const r = 114;
+    const dotRadius = displayLeds > 72 ? 3.2 : 4.2;
+
+    const now = new Date();
+    const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+    const min = now.getMinutes() + sec / 60;
+    const hr = (now.getHours() % 12) + min / 60;
+
+    const primaryEl = document.getElementById("ringPrimary");
+    const secondaryEl = document.getElementById("ringSecondary");
+    const metaEl = document.getElementById("ringMeta");
+    const statusEl = document.getElementById("ringStatusBar");
+
+    const colors = new Array(displayLeds).fill("rgba(148, 163, 184, 0.16)");
+
+    if (mode === "clock") {
+        primaryEl.textContent = now.toTimeString().slice(0, 8);
+        secondaryEl.textContent = "Analog Ring Clock";
+        metaEl.textContent = `${total} LEDs • Top #${top}`;
+        statusEl.innerHTML = "<span>Hour (Gold) • Minute (Cyan) • Second (White)</span><span>•</span><span>Quarter Markers Active</span>";
+
+        const secIdx = Math.floor((sec / 60) * displayLeds) % displayLeds;
+        const minIdx = Math.floor((min / 60) * displayLeds) % displayLeds;
+        const hrIdx = Math.floor((hr / 12) * displayLeds) % displayLeds;
+
+        for (let q = 0; q < 4; q++) {
+            const qIdx = ((Math.round((q / 4) * displayLeds)) % displayLeds);
+            colors[qIdx] = "rgba(255, 255, 255, 0.35)";
+        }
+        colors[hrIdx] = "#f59e0b";
+        colors[minIdx] = "#38bdf8";
+        colors[(minIdx + 1) % displayLeds] = "#7dd3fc";
+        colors[secIdx] = "#ffffff";
+    } else if (mode === "planet") {
+        primaryEl.textContent = "Waxing Gibbous";
+        secondaryEl.textContent = "USNO Sun & Moon Arc";
+        metaEl.textContent = "Sunrise • Sunset • Lunar Phase";
+        statusEl.innerHTML = "<span>Day Arc (Amber/Gold)</span><span>•</span><span>Night Sky &amp; Moon Phase (Cyan/Indigo)</span>";
+
+        const pulse = 0.5 + 0.5 * Math.sin(nowMs / 450);
+        for (let i = 0; i < displayLeds; i++) {
+            const ratio = i / displayLeds;
+            if (ratio < 0.45) {
+                colors[i] = `rgba(245, 158, 11, ${0.45 + 0.45 * pulse})`;
+            } else if (ratio < 0.55) {
+                colors[i] = "#fb923c";
+            } else {
+                const moonGlow = Math.max(0.18, Math.cos((ratio - 0.78) * 6));
+                colors[i] = `rgba(125, 211, 252, ${moonGlow})`;
+            }
+        }
+    } else if (mode === "weather") {
+        primaryEl.textContent = "24°C • Clear";
+        secondaryEl.textContent = "Open-Meteo Thermal Arc";
+        metaEl.textContent = "0°C–45°C Thermal Scale";
+        statusEl.innerHTML = "<span>Cool Cyan &rarr; Warm Amber</span><span>•</span><span>Live Rain &amp; Lightning Ready</span>";
+
+        const activeSpan = Math.floor(displayLeds * 0.62);
+        for (let i = 0; i < activeSpan; i++) {
+            const t = i / activeSpan;
+            if (t < 0.35) colors[i] = "#38bdf8";
+            else if (t < 0.7) colors[i] = "#22c55e";
+            else colors[i] = "#f59e0b";
+        }
+    } else if (mode === "pomodoro") {
+        primaryEl.textContent = "25:00 Focus";
+        secondaryEl.textContent = "Deep Work Countdown";
+        metaEl.textContent = "25m Work / 5m Recovery";
+        statusEl.innerHTML = "<span>Focus Arc (Orange-Red)</span><span>•</span><span>Recovery Arc (Spring Green)</span>";
+
+        const sweep = Math.floor(((nowMs / 80) % displayLeds));
+        for (let i = 0; i < displayLeds; i++) {
+            colors[i] = i <= sweep ? "#fb7185" : "rgba(34, 197, 94, 0.22)";
+        }
+    } else if (mode === "aurora") {
+        primaryEl.textContent = "Aurora Shader";
+        secondaryEl.textContent = "FastLED Perlin Noise";
+        metaEl.textContent = "Non-Blocking 60fps Loop";
+        statusEl.innerHTML = "<span>Emerald &rarr; Cyan &rarr; Purple Wave</span><span>•</span><span>Zero Heap Allocation</span>";
+
+        const phase = nowMs / 500;
+        for (let i = 0; i < displayLeds; i++) {
+            const wave = Math.sin(i * 0.22 - phase * dir);
+            if (wave > 0.35) colors[i] = "#22c55e";
+            else if (wave > -0.25) colors[i] = "#38bdf8";
+            else colors[i] = "#a855f7";
+        }
+    }
+
+    let markup = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />`;
+
+    for (let i = 0; i < displayLeds; i++) {
+        const angleRad = ((i / displayLeds) * Math.PI * 2) - Math.PI / 2;
+        const x = cx + r * Math.cos(angleRad);
+        const y = cy + r * Math.sin(angleRad);
+        markup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dotRadius}" fill="${colors[i]}" />`;
+    }
+
+    svg.innerHTML = markup;
+}
+
+function animateRing(nowMs) {
+    renderRingFrame(nowMs);
+    requestAnimationFrame(animateRing);
+}
+
+calcRing();
+requestAnimationFrame(animateRing);
+</script>
+
+</body>
+</html>
