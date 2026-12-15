@@ -1,0 +1,6 @@
+{
+  "version": "2.3.0",
+  "binary": "Planet001-v2.3.0.bin",
+  "url": "https://github.com/TeJa84625/Planet001/releases/download/v2.3.0/Planet001-v2.3.0.bin",
+  "notes": "Configurable 1-12 clock skeleton markers, on-demand Pomodoro & Timer with idle home patterns, physics pendulum/water-drop/party/SOS effects, IP auto-location, mDNS fix, and custom SVG favicon."
+}
